@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Orbitron", "Rajdhani", sans-serif;
+  --font-sans: "Inter", "Roboto", sans-serif;
+
+  --color-cyber-black: #000000;
+  --color-cyber-dark: #050505;
+  --color-neon-pink: #FF00FF;
+  --color-neon-cyan: #00FFFF;
+  --color-neon-green: #00FF00;
+
+  --shadow-neon-pink: 0 0 10px #FF00FF, 0 0 20px #FF00FF;
+  --shadow-neon-cyan: 0 0 10px #00FFFF, 0 0 20px #00FFFF;
+  --shadow-neon-green: 0 0 10px #00FF00, 0 0 20px #00FF00;
+
+  @keyframes pulse-neon {
+    0%, 100% { opacity: 1; filter: brightness(1); }
+    50% { opacity: 0.8; filter: brightness(1.2); }
+  }
+
+  @keyframes glitch {
+    0% { transform: translate(0); }
+    20% { transform: translate(-2px, 2px); }
+    40% { transform: translate(-2px, -2px); }
+    60% { transform: translate(2px, 2px); }
+    80% { transform: translate(2px, -2px); }
+    100% { transform: translate(0); }
+  }
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@400;600;700&family=Inter:wght@300;400;600;700&display=swap');
+
+body {
+  @apply bg-cyber-black text-white font-sans selection:bg-neon-pink selection:text-white;
+  background-image: radial-gradient(circle at 50% 50%, #111 0%, #000 100%);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  @apply font-display uppercase tracking-wider;
+}
+
+.neon-border-pink {
+  border: 1px solid theme('colors.neon-pink');
+  box-shadow: theme('shadow.neon-pink');
+}
+
+.neon-text-pink {
+  color: theme('colors.neon-pink');
+  text-shadow: theme('shadow.neon-pink');
+}
+
+.neon-text-cyan {
+  color: theme('colors.neon-cyan');
+  text-shadow: theme('shadow.neon-cyan');
+}
+
+.glass {
+  @apply bg-white/5 backdrop-blur-md border border-white/10;
+}
+
